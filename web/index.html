@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presence</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      margin-bottom: 24px;
+      color: #222;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .input-group label {
+      min-width: 80px;
+      font-weight: 500;
+    }
+
+    .input-group input {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: #4a90e2;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    button:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    #connectBtn {
+      background: #4a90e2;
+      color: white;
+    }
+
+    #connectBtn:hover:not(:disabled) {
+      background: #357abd;
+    }
+
+    #typingBtn, #idleBtn {
+      background: #f0f0f0;
+      color: #333;
+    }
+
+    #typingBtn.active, #idleBtn.active {
+      background: #4a90e2;
+      color: white;
+    }
+
+    #activityBtn {
+      background: #50c878;
+      color: white;
+    }
+
+    #activityBtn:hover:not(:disabled) {
+      background: #3fa862;
+    }
+
+    #connStatus {
+      padding: 12px;
+      background: #f0f0f0;
+      border-radius: 4px;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+
+    #connStatus.connected {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    #connStatus.disconnected {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    #presenceList {
+      margin-top: 24px;
+    }
+
+    .presence-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .presence-table th {
+      text-align: left;
+      padding: 12px;
+      background: #f8f9fa;
+      border-bottom: 2px solid #e0e0e0;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .presence-table td {
+      padding: 12px;
+      border-bottom: 1px solid #e0e0e0;
+      font-size: 14px;
+    }
+
+    .presence-table tr:hover {
+      background: #f8f9fa;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .status-online {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .status-idle {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .status-offline {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .typing-indicator {
+      color: #4a90e2;
+      font-weight: 500;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Presence</h1>
+
+    <div class="controls">
+      <div class="input-group">
+        <label for="userIdInput">User ID:</label>
+        <input type="text" id="userIdInput" placeholder="e.g., daniel" />
+      </div>
+
+      <div class="input-group">
+        <label for="deviceIdInput">Device ID:</label>
+        <input type="text" id="deviceIdInput" placeholder="leave empty for random" />
+      </div>
+
+      <div class="button-group">
+        <button id="connectBtn">Connect</button>
+        <button id="typingBtn" disabled>Typing</button>
+        <button id="idleBtn" disabled>Idle</button>
+        <button id="activityBtn" disabled>Activity</button>
+      </div>
+    </div>
+
+    <div id="connStatus">Disconnected</div>
+
+    <div id="presenceList">
+      <div class="empty-state">No users online</div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
+
